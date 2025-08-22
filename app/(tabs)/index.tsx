@@ -39,7 +39,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <Header />
+      <Header currentStreak={currentStreak} />
       <ScrollView style={styles.scrollView}>
         <PromptInputSection onPromptGenerated={handlePromptGenerated} />
         {generatedPrompt ? <GeneratedPromptDisplay prompt={generatedPrompt} /> : null}

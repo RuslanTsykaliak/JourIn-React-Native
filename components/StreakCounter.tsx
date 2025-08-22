@@ -1,27 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { getStreakData } from '../lib/fireUp';
 
-export default function StreakCounter() {
-  const [streak, setStreak] = useState(0);
+interface StreakCounterProps {
+  currentStreak: number;
+}
 
-  useEffect(() => {
-    const refreshStreak = async () => {
-      const data = await getStreakData();
-      setStreak(data.currentStreak);
-    };
-
-    refreshStreak();
-
-    // Note: The window event listeners from the web version are not applicable in React Native.
-    // To keep the streak updated across the app, you would typically use a state management library (like Redux or Zustand)
-    // or React Context to provide the streak data to all components that need it.
-    // For now, this component will fetch the streak data when it mounts.
-  }, []);
-
+export default function StreakCounter({ currentStreak }: StreakCounterProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>JourIn: Journal Your Way to Impact 🔥 {streak}</Text>
+      <Text style={styles.text}>JourIn: Journal Your Way to Impact 🔥 {currentStreak}</Text>
     </View>
   );
 }

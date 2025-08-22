@@ -71,20 +71,17 @@ export default function JournalHistorySection({ newEntryToHistory }: JournalHist
     } else {
       const summary = entriesInWeek.map(entry => {
         const defaultTitles = {
-          whatWentWell: "What went well today",
-          whatILearned: "What I learned today",
-          whatWouldDoDifferently: "What I would do differently",
-          nextStep: "My next step",
+          whatWentWell: "What went well today?",
+          whatILearned: "What I learned today?",
+          whatWouldDoDifferently: "What I would do differently?",
+          nextStep: "What’s my next step?",
         };
         const title = entry.customTitles || defaultTitles;
-        return (
-          "---\"n" +
-          `Journal Entry (${new Date(entry.timestamp).toLocaleDateString()}) ---` + "\n" +
-          `${title.whatWentWell}: ${entry.whatWentWell}\n` +
-          `${title.whatILearned}: ${entry.whatILearned}\n` +
-          `${title.whatWouldDoDifferently}: ${entry.whatWouldDoDifferently}\n` +
-          `${title.nextStep}: ${entry.nextStep}\n`
-        );
+        return `--- Journal Entry (${new Date(entry.timestamp).toLocaleDateString()}) ---
+${title.whatWentWell}: ${entry.whatWentWell}
+${title.whatILearned}: ${entry.whatILearned}
+${title.whatWouldDoDifferently}: ${entry.whatWouldDoDifferently}
+${title.nextStep}: ${entry.nextStep}`;
       }).join("\n\n");
       setWeeklySummaryText(summary);
     }
@@ -94,10 +91,10 @@ export default function JournalHistorySection({ newEntryToHistory }: JournalHist
   // Original logic for copying raw entry text
   const copyPastEntryTextToClipboard = (entry: JournalEntryWithTimestamp) => {
     const defaultTitles = {
-      whatWentWell: "What went well today",
-      whatILearned: "What I learned today",
-      whatWouldDoDifferently: "What I would do differently",
-      nextStep: "My next step",
+      whatWentWell: "What went well today?",
+      whatILearned: "What I learned today?",
+      whatWouldDoDifferently: "What I would do differently?",
+      nextStep: "What’s my next step?",
     };
 
     const title = entry.customTitles || defaultTitles;

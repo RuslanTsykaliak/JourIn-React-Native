@@ -1,6 +1,5 @@
-
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import PromptInputSection from '../components/promptInputSection';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -11,9 +10,12 @@ describe('PromptInputSection save draft', () => {
 
   it('should save journal entries to AsyncStorage and restore them on reload', async () => {
     const handlePromptGenerated = jest.fn();
-    const { rerender, getByPlaceholderText, findByPlaceholderText } = render(<PromptInputSection onPromptGenerated={handlePromptGenerated} />);
+    const { rerender, getByPlaceholderText, queryByTestId } = render(<PromptInputSection onPromptGenerated={handlePromptGenerated} />);
 
-    const whatWentWellTextarea = await findByPlaceholderText('Reflect on your achievements and positive experiences...');
+    // Wait for hydration to complete (ActivityIndicator to disappear)
+    await waitFor(() => expect(queryByTestId('activity-indicator')).toBeNull());
+
+    const whatWentWellTextarea = getByPlaceholderText('Reflect on your achievements and positive experiences...');
     fireEvent.changeText(whatWentWellTextarea, 'I had a great day!');
 
     await waitFor(async () => {
@@ -24,7 +26,12 @@ describe('PromptInputSection save draft', () => {
     });
 
     // Simulate a reload by rerendering the component
-    rerender(<PromptInputSection onPromptGenerated={handlePromptGenerated} />);
+    await act(async () => {
+      rerender(<PromptInputSection onPromptGenerated={handlePromptGenerated} />);
+    });
+
+    // Wait for hydration to complete after rerender
+    await waitFor(() => expect(queryByTestId('activity-indicator')).toBeNull());
 
     const whatWentWellTextareaAfterReload = getByPlaceholderText('Reflect on your achievements and positive experiences...');
     expect(whatWentWellTextareaAfterReload.props.value).toBe('I had a great day!');

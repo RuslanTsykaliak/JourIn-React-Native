@@ -3,10 +3,14 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import StreakCounter from './StreakCounter';
 
-const Header = () => {
+interface HeaderProps {
+  currentStreak: number;
+}
+
+const Header = ({ currentStreak }: HeaderProps) => {
   return (
     <View style={styles.container}>
-      <StreakCounter />
+      <StreakCounter currentStreak={currentStreak} />
       <Text style={styles.paragraph}>
         Transform your personal reflections into powerful, shareable insights for your professional network.
         Reflect, refine, and connect with your community.

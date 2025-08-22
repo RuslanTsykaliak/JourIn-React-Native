@@ -28,7 +28,7 @@ const WeeklySummaryModal: React.FC<WeeklySummaryModalProps> = ({
     >
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
-          <Text style={styles.modalTitle}>Weekly Summary</Text>
+          <Text style={styles.modalTitle} testID="weekly-summary-modal-title">Weekly Summary</Text>
           <TextInput
             style={styles.modalTextInput}
             value={weeklySummaryText}

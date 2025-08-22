@@ -8,6 +8,7 @@ import { JournalEntries, CustomTitles } from '../lib/types';
 import { debounce } from '../lib/utils/debounce';
 import { generatePromptText } from '../lib/utils/generatePromptText';
 import { defaultPromptTemplate } from '../lib/promptTemplate'; // Added import
+import { updateStreak } from '../lib/fireUp';
 
 const DEFAULT_CUSTOM_TITLES: CustomTitles = {
   whatWentWell: 'What went well today?',
@@ -112,6 +113,8 @@ export default function PromptInputSection({ onPromptGenerated }: PromptInputSec
       };
       onPromptGenerated(prompt, newEntry, customTitles); // Pass the newEntry
 
+      await updateStreak(); // Update the streak after generating the prompt
+
       setJournalEntries({
         whatWentWell: '',
         whatILearned: '',
@@ -130,7 +133,7 @@ export default function PromptInputSection({ onPromptGenerated }: PromptInputSec
   };
 
   if (!hasHydrated) {
-    return <ActivityIndicator size="large" color="#F9FAFB" />;
+    return <ActivityIndicator size="large" color="#F9FAFB" testID="activity-indicator" />;
   }
 
   return (

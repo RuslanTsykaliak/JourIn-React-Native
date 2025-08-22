@@ -60,6 +60,8 @@ export default function EditableTitle({
 
   const handleBlur = async () => {
     setIsEditing(false);
+    console.log('handleBlur - currentValue:', currentValue);
+    console.log('handleBlur - initialValue:', initialValue);
     if (currentValue !== initialValue) {
       await saveToStorage(currentValue);
       onSave(currentValue);

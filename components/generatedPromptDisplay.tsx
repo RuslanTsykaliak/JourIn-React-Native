@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import Clipboard from '@react-native-clipboard/clipboard';
+import { setString } from '@/lib/clipboard';
 
 interface GeneratedPromptDisplayProps {
   prompt: string;
@@ -11,7 +11,7 @@ export default function GeneratedPromptDisplay({ prompt }: GeneratedPromptDispla
   const [copySuccess, setCopySuccess] = useState('');
 
   const copyToClipboard = () => {
-    Clipboard.setString(prompt);
+    setString(prompt);
     setCopySuccess('Copied!');
     setTimeout(() => setCopySuccess(''), 2000);
   };
